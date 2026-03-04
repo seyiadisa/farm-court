@@ -1,0 +1,83 @@
+@utility text-display {
+  @apply text-[36px] font-bold md:text-[40px] lg:text-[56px];
+}
+
+@utility text-h1 {
+  @apply text-[32px] font-semibold md:text-[36px] lg:text-[48px];
+}
+
+@utility text-h2 {
+  @apply text-[28px] font-semibold md:text-[32px] lg:text-[40px];
+}
+
+@utility text-h3-semibold {
+  @apply text-[24px] font-semibold md:text-[28px] lg:text-[32px];
+}
+
+@utility text-h3-bold {
+  @apply text-[24px] font-bold md:text-[28px] lg:text-[32px];
+}
+
+@utility text-h4-semibold {
+  @apply text-[22px] font-semibold md:text-[24px] lg:text-[28px];
+}
+
+@utility text-h4-bold {
+  @apply text-[22px] font-bold md:text-[24px] lg:text-[28px];
+}
+
+@utility text-h5-medium {
+  @apply text-[20px] font-medium md:text-[22px] lg:text-[24px];
+}
+
+@utility text-h5-semibold {
+  @apply text-[20px] font-semibold md:text-[22px] lg:text-[24px];
+}
+
+@utility text-h5-bold {
+  @apply text-[20px] font-bold md:text-[22px] lg:text-[24px];
+}
+
+@utility text-h6-medium {
+  @apply text-[18px] font-medium md:text-[20px] lg:text-[22px];
+}
+
+@utility text-h6-semibold {
+  @apply text-[18px] font-semibold md:text-[20px] lg:text-[22px];
+}
+
+@utility text-h6-bold {
+  @apply text-[18px] font-bold md:text-[20px] lg:text-[22px];
+}
+
+@utility text-body-1-regular {
+  @apply text-[16px] font-normal md:text-[18px] lg:text-[18px];
+}
+
+@utility text-body-1-medium {
+  @apply text-[16px] font-medium md:text-[18px] lg:text-[18px];
+}
+
+@utility text-body-2-regular {
+  @apply text-[14px] font-normal md:text-[16px] lg:text-[16px];
+}
+
+@utility text-body-2-medium {
+  @apply text-[14px] font-medium md:text-[16px] lg:text-[16px];
+}
+
+@utility text-body-3-regular {
+  @apply text-[12px] font-normal md:text-[14px] lg:text-[14px];
+}
+
+@utility text-body-3-medium {
+  @apply text-[12px] font-medium md:text-[14px] lg:text-[14px];
+}
+
+@utility text-caption-regular {
+  @apply text-[10px] font-normal md:text-[12px] lg:text-[12px];
+}
+
+@utility text-caption-italic {
+  @apply text-[10px] font-normal italic md:text-[12px] lg:text-[12px];
+}

@@ -1,0 +1,84 @@
+@theme {
+  --color-*: initial;
+  --color-base-white: #F7F7F7;
+  --color-base-black: #2F2F2F;
+  --color-base-grey: #F5F5F5;
+
+  --color-main: #2B2B2B;
+  --color-main-100: #CFCFCF;
+  --color-main-200: #B5B5B5;
+  --color-main-300: #9C9C9C;
+  --color-main-400: #7F7F7F;
+  --color-main-500: #5F5F5F;
+  --color-main-600: #404040;
+  --color-main-700: #2A2A2A;
+  --color-main-800: #1A1A1A;
+  --color-main-900: #0F0F0F;
+  --color-main-1000: #000000;
+
+  --color-primary: #651F78;
+  --color-primary-100: #E7D9EB;
+  --color-primary-200: #D2B9DA;
+  --color-primary-300: #BC98C8;
+  --color-primary-400: #A579B6;
+  --color-primary-500: #8F5BA4;
+  --color-primary-600: #7B3F92;
+  --color-primary-700: #5C2E74;
+  --color-primary-800: #3F1E53;
+  --color-primary-900: #2A1239;
+  --color-primary-1000: #1A0825;
+
+  --color-secondary-1: #F2994A;
+  --color-secondary-1-100: #FDE8D3;
+  --color-secondary-1-200: #FBD6B5;
+  --color-secondary-1-300: #F8C295;
+  --color-secondary-1-400: #F5AD74;
+  --color-secondary-1-500: #F2994A;
+  --color-secondary-1-600: #D17F3D;
+  --color-secondary-1-700: #A9642F;
+  --color-secondary-1-800: #7C4821;
+  --color-secondary-1-900: #523014;
+  --color-secondary-1-1000: #331C0A;
+
+  --color-secondary-2: #5FB0A9;
+  --color-secondary-2-100: #E1F2F0;
+  --color-secondary-2-200: #C4E5E2;
+  --color-secondary-2-300: #A6D7D3;
+  --color-secondary-2-400: #89CAC5;
+  --color-secondary-2-500: #6FBDB6;
+  --color-secondary-2-600: #4E9F98;
+  --color-secondary-2-700: #3B7C76;
+  --color-secondary-2-800: #285A55;
+  --color-secondary-2-900: #193C38;
+  --color-secondary-2-1000: #0D2422;
+
+  --color-grey: #F5F5F5;
+  --color-grey-100: #EEEEEE;
+  --color-grey-200: #E0E0E0;
+  --color-grey-300: #D6D6D6;
+  --color-grey-400: #BDBDBD;
+  --color-grey-500: #9E9E9E;
+  --color-grey-600: #757575;
+  --color-grey-700: #616161;
+  --color-grey-800: #424242;
+  --color-grey-900: #2E2E2E;
+  --color-grey-1000: #1A1A1A;
+
+  --color-success: #27AE60;
+  --color-success-100: #D4F1DF;
+  --color-success-200: #A9E3BF;
+  --color-success-300: #7ED69F;
+  --color-success-400: #53C87F;
+
+  --color-warning: #F2C94C;
+  --color-warning-100: #FCF2C9;
+  --color-warning-200: #F9E59C;
+  --color-warning-300: #F5D76F;
+  --color-warning-400: #E2B82E;
+
+  --color-error: #EB5757;
+  --color-error-100: #FAD4D4;
+  --color-error-200: #F3A7A7;
+  --color-error-300: #EE6C6C;
+  --color-error-400: #C0392B;
+}
