@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
-import { Albert_Sans } from 'next/font/google';
+import { Albert_Sans, Geist } from 'next/font/google';
 import './globals.css';
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const albertSans = Albert_Sans({
   variable: '--font-albert-sans',
@@ -18,7 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={geist.variable}>
       <body className={`${albertSans.variable} antialiased`}>{children}</body>
     </html>
   );
