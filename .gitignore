@@ -42,3 +42,5 @@ next-env.d.ts
 
 # planning files for AI
 .plans/
+# clerk configuration (can include secrets)
+/.clerk/
