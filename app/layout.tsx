@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Albert_Sans } from 'next/font/google';
 import { ClerkProvider } from '@clerk/nextjs';
 import './globals.css';
+import { Toaster } from 'sonner';
 
 const albertSans = Albert_Sans({
   variable: '--font-albert-sans',
@@ -22,6 +23,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${albertSans.variable} antialiased`}>
         <ClerkProvider>{children}</ClerkProvider>
+        <Toaster />
       </body>
     </html>
   );
