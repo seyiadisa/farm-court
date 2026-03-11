@@ -4,8 +4,8 @@ export default function CenterCardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-primary flex flex-col justify-center items-center px-4 py-12">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-lg p-8">
+    <div className="bg-primary-200 flex min-h-screen flex-col items-center justify-center px-4 py-12">
+      <div className="bg-base-white w-full max-w-md rounded-2xl p-8 shadow-lg">
         {children}
       </div>
     </div>

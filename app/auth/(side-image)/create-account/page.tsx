@@ -12,8 +12,13 @@ import {
   createAccountSchema,
 } from '@/schema/create-account';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useSignUp } from '@clerk/nextjs';
+import { useRouter } from 'next/navigation';
 
 export default function CreateAccountPage() {
+  const router = useRouter();
+  const { signUp } = useSignUp();
+
   const form = useForm<CreateAccountFormData>({
     resolver: zodResolver(createAccountSchema),
     defaultValues: {
@@ -21,7 +26,15 @@ export default function CreateAccountPage() {
     },
   });
 
-  async function onSubmit(data: CreateAccountFormData) {}
+  async function onSubmit(data: CreateAccountFormData) {
+    const res = await signUp.create({ emailAddress: data.email });
+
+    if (!res.error) {
+      await signUp.verifications.sendEmailCode();
+
+      router.push('/auth/create-account/verify-email');
+    }
+  }
 
   return (
     <AuthCard
@@ -62,6 +75,8 @@ export default function CreateAccountPage() {
             </Field>
           )}
         />
+
+        <div id="clerk-captcha" data-cl-theme="light" />
 
         <Button
           type="submit"

@@ -5,25 +5,35 @@ import { InputOTP, InputOTPGroup, InputOTPSlot } from '../ui/input-otp';
 import { REGEXP_ONLY_DIGITS } from 'input-otp';
 
 interface EmailCodeVerificationProps {
+  code: string;
   email?: string;
-  onSubmit: (code: string) => Promise<void>;
+  onSubmit: (e: React.SubmitEvent) => Promise<void>;
   onResend: () => Promise<void>;
+
+  setCode: (code: string) => void;
 }
 
 export function EmailCodeVerification({
+  code,
   email,
   onSubmit,
   onResend,
+  setCode,
 }: EmailCodeVerificationProps) {
   return (
-    <form className="flex flex-col gap-6">
+    <form onSubmit={onSubmit} className="flex flex-col gap-6">
       {email && (
         <p className="">
           Email: <span className="text-foreground font-medium">{email}</span>
         </p>
       )}
 
-      <InputOTP maxLength={6} pattern={REGEXP_ONLY_DIGITS}>
+      <InputOTP
+        maxLength={6}
+        pattern={REGEXP_ONLY_DIGITS}
+        value={code}
+        onChange={(val) => setCode(val)}
+      >
         <InputOTPGroup>
           <InputOTPSlot index={0} />
           <InputOTPSlot index={1} />
@@ -34,7 +44,7 @@ export function EmailCodeVerification({
         </InputOTPGroup>
       </InputOTP>
 
-      <Button type="submit" className="w-full">
+      <Button type="submit" className="w-full" disabled={code.length !== 6}>
         Verify
       </Button>
 
