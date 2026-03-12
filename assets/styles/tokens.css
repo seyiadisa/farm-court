@@ -1,8 +1,8 @@
 @theme {
   --color-*: initial;
-  --color-base-white: #F7F7F7;
-  --color-base-black: #2F2F2F;
-  --color-base-grey: #F5F5F5;
+  --color-white: #F7F7F7;
+  --color-black: #2F2F2F;
+  --color-grey: #F5F5F5;
 
   --color-main: #2B2B2B;
   --color-main-100: #CFCFCF;
@@ -76,7 +76,7 @@
   --color-warning-300: #F5D76F;
   --color-warning-400: #E2B82E;
 
-  --color-error: #EB5757;
+  --color-error: #DA1E28;
   --color-error-100: #FAD4D4;
   --color-error-200: #F3A7A7;
   --color-error-300: #EE6C6C;
