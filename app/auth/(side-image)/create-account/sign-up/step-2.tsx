@@ -1,28 +1,27 @@
-'use client';
+"use client";
 
-import { Button } from '@/components/ui/button';
+import { Button } from "@/components/ui/button";
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
+} from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
+} from "@/components/ui/select";
 import {
   countryCodes,
   SignUpStep2FormData,
   signUpStep2Schema,
-} from '@/schema/create-account';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { useState } from 'react';
-import { Controller, useForm } from 'react-hook-form';
+} from "@/schema/create-account";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Controller, useForm } from "react-hook-form";
 
 export default function SignupStep2Form({
   onSubmit,
@@ -32,8 +31,8 @@ export default function SignupStep2Form({
   const form = useForm<SignUpStep2FormData>({
     resolver: zodResolver(signUpStep2Schema),
     defaultValues: {
-      phone: '',
-      countryCode: '+234',
+      phone: "",
+      countryCode: "+234",
     },
   });
 
@@ -86,10 +85,10 @@ export default function SignupStep2Form({
                       onValueChange={countryCode.onChange}
                     >
                       <SelectTrigger
-                        className="absolute w-24"
+                        className="absolute w-28 rounded-r-none"
                         aria-invalid={countryCodeState.invalid}
                       >
-                        <SelectValue className="w-24" />
+                        <SelectValue id="countryCode" className="w-28" />
                       </SelectTrigger>
                       <SelectContent>
                         {countryCodes.map((code) => (
@@ -104,8 +103,8 @@ export default function SignupStep2Form({
                 <Input
                   {...field}
                   type="tel"
-                  placeholder="Enter Phone Number"
-                  className="pl-28"
+                  placeholder="12345678"
+                  className="pl-32"
                   aria-invalid={fieldState.invalid}
                 />
               </div>

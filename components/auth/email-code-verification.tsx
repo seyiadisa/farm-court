@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { Button } from '@/components/ui/button';
-import { InputOTP, InputOTPGroup, InputOTPSlot } from '../ui/input-otp';
-import { REGEXP_ONLY_DIGITS } from 'input-otp';
+import { Button } from "@/components/ui/button";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "../ui/input-otp";
+import { REGEXP_ONLY_DIGITS } from "input-otp";
 
 interface EmailCodeVerificationProps {
   code: string;
@@ -21,10 +21,10 @@ export function EmailCodeVerification({
   setCode,
 }: EmailCodeVerificationProps) {
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-6">
+    <form onSubmit={onSubmit} className="flex flex-col gap-10">
       {email && (
         <p className="">
-          Email: <span className="text-foreground font-medium">{email}</span>
+          Email: <span>{email}</span>
         </p>
       )}
 
@@ -34,7 +34,7 @@ export function EmailCodeVerification({
         value={code}
         onChange={(val) => setCode(val)}
       >
-        <InputOTPGroup>
+        <InputOTPGroup className="space-x-2 *:size-10 sm:space-x-4 sm:*:size-12 md:*:size-18">
           <InputOTPSlot index={0} />
           <InputOTPSlot index={1} />
           <InputOTPSlot index={2} />
@@ -48,14 +48,14 @@ export function EmailCodeVerification({
         Verify
       </Button>
 
-      <p className="">
-        Didn&apos;t receive a code?{' '}
+      <p className="text-body-3-regular">
+        Didn&apos;t receive a code?{" "}
         <button
           type="button"
           onClick={onResend}
           className="text-primary underline-offset-4 hover:underline disabled:opacity-50"
         >
-          Resend
+          Send again
         </button>
       </p>
     </form>

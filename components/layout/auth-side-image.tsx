@@ -1,10 +1,10 @@
-import Image from 'next/image';
+import Image from "next/image";
 
-import image from '@/assets/images/auth-image.jpg';
+import image from "@/assets/images/auth-image.jpg";
 
 export function AuthSideImage() {
   return (
-    <div className="h-full w-full overflow-hidden p-8">
+    <div className="h-full w-full overflow-hidden">
       <div className="relative h-full w-full">
         <Image
           src={image}
@@ -14,9 +14,9 @@ export function AuthSideImage() {
         <div
           style={{
             background:
-              'linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.32) 100%)',
+              "linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.32) 100%)",
           }}
-          className="text-base-white border-primary-200 absolute right-4 bottom-5 left-4 z-10 rounded-xl border p-6 backdrop-blur-2xl"
+          className="border-primary-200 absolute right-4 bottom-5 left-4 z-10 rounded-xl border p-6 text-white backdrop-blur-2xl"
         >
           <p className="mb-7">
             “Yorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc

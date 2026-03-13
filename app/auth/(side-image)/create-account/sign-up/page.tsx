@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { useSignUp, useUser } from '@clerk/nextjs';
-import { AuthCard } from '@/components/auth/auth-card';
-import SignupStep1Form from './step-1';
-import SignupStep2Form from './step-2';
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useSignUp, useUser } from "@clerk/nextjs";
+import { AuthCard } from "@/components/auth/auth-card";
+import SignupStep1Form from "./step-1";
+import SignupStep2Form from "./step-2";
 import {
   SignUpStep1FormData,
   SignUpStep2FormData,
-} from '@/schema/create-account';
-import { toast } from 'sonner';
+} from "@/schema/create-account";
+import { toast } from "@/components/ui/sonner";
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -27,7 +27,10 @@ export default function SignUpPage() {
     });
 
     if (res.error) {
-      toast.error(res.error.message);
+      toast.error({
+        title: "An error occured",
+        description: res.error.message,
+      });
       return;
     }
 
@@ -45,11 +48,14 @@ export default function SignUpPage() {
     });
 
     if (!res) {
-      toast.error('An error occured');
+      toast.error({
+        title: "An error occured",
+        description: "Failed to update user information",
+      });
       return;
     }
 
-    router.push('/auth/create-account/success');
+    router.push("/auth/create-account/success");
   };
 
   return (

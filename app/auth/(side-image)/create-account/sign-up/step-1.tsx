@@ -1,23 +1,21 @@
-'use client';
+"use client";
 
-import { PasswordRulesChecklist } from '@/components/auth/password-rules-checklist';
-import { Button } from '@/components/ui/button';
+import { PasswordRulesChecklist } from "@/components/auth/password-rules-checklist";
+import { Button } from "@/components/ui/button";
 import {
   Field,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from '@/components/ui/field';
-import { Input } from '@/components/ui/input';
+} from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 import {
   SignUpStep1FormData,
   signUpStep1Schema,
-} from '@/schema/create-account';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { EyeIcon } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon } from '@hugeicons/react';
-import { useState } from 'react';
-import { Controller, useForm } from 'react-hook-form';
+} from "@/schema/create-account";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
+import { Controller, useForm } from "react-hook-form";
 
 export default function SignupStep1Form({
   onSubmit,
@@ -30,10 +28,10 @@ export default function SignupStep1Form({
   const form = useForm<SignUpStep1FormData>({
     resolver: zodResolver(signUpStep1Schema),
     defaultValues: {
-      firstName: '',
-      lastName: '',
-      password: '',
-      confirmPassword: '',
+      firstName: "",
+      lastName: "",
+      password: "",
+      confirmPassword: "",
     },
   });
 
@@ -82,24 +80,16 @@ export default function SignupStep1Form({
           render={({ field, fieldState }) => (
             <Field data-invalid={fieldState.invalid} className="relative">
               <FieldLabel htmlFor="password">Password</FieldLabel>
-              <div className="relative">
-                <Input
-                  {...field}
-                  id="password"
-                  type={showPassword ? 'text' : 'password'}
-                  autoComplete="new-password"
-                  aria-invalid={fieldState.invalid}
-                  placeholder="Enter Password"
-                />
-                <Button
-                  variant={'ghost'}
-                  type="button"
-                  className="absolute right-2 w-fit!"
-                  onClick={() => setShowPassword(!showPassword)}
-                >
-                  <HugeiconsIcon icon={EyeIcon} />
-                </Button>
-              </div>
+              <Input
+                {...field}
+                id="password"
+                type={showPassword ? "text" : "password"}
+                autoComplete="new-password"
+                aria-invalid={fieldState.invalid}
+                placeholder="Enter Password"
+                showPassword={showPassword}
+                setShowPassword={() => setShowPassword(!showPassword)}
+              />
               {fieldState.error && <FieldError errors={[fieldState.error]} />}
               <PasswordRulesChecklist password={field.value} />
             </Field>
@@ -114,24 +104,18 @@ export default function SignupStep1Form({
               <FieldLabel htmlFor="confirmPassword">
                 Confirm Password
               </FieldLabel>
-              <div className="relative">
-                <Input
-                  {...field}
-                  id="confirmPassword"
-                  type={showConfirmPassword ? 'text' : 'password'}
-                  autoComplete="new-password"
-                  aria-invalid={fieldState.invalid}
-                  placeholder="Confirm Password"
-                />
-                <Button
-                  variant={'ghost'}
-                  type="button"
-                  className="absolute right-2 w-fit!"
-                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                >
-                  <HugeiconsIcon icon={EyeIcon} />
-                </Button>
-              </div>
+              <Input
+                {...field}
+                id="confirmPassword"
+                type={showConfirmPassword ? "text" : "password"}
+                autoComplete="new-password"
+                aria-invalid={fieldState.invalid}
+                placeholder="Confirm Password"
+                showPassword={showConfirmPassword}
+                setShowPassword={() =>
+                  setShowConfirmPassword(!showConfirmPassword)
+                }
+              />
               {fieldState.error && <FieldError errors={[fieldState.error]} />}
             </Field>
           )}
