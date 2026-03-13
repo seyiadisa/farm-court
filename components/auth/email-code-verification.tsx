@@ -48,15 +48,11 @@ export function EmailCodeVerification({
         Verify
       </Button>
 
-      <p className="text-body-3-regular">
+      <p className="text-body-3-regular *:text-body-3-regular">
         Didn&apos;t receive a code?{" "}
-        <button
-          type="button"
-          onClick={onResend}
-          className="text-primary underline-offset-4 hover:underline disabled:opacity-50"
-        >
+        <Button variant="link" onClick={onResend}>
           Send again
-        </button>
+        </Button>
       </p>
     </form>
   );
