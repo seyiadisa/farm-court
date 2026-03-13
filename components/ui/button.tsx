@@ -19,7 +19,7 @@ const buttonVariants = cva(
           "text-primary hover:bg-main-100 active:bg-main-300 disabled:text-grey-200",
         error:
           "bg-error text-error hover:bg-error focus-visible:border-error focus-visible:ring-error",
-        link: "text-primary! underline-offset-2 hover:underline focus-visible:ring-0 active:ring-offset-0 active:ring-0 active:text-primary-500! px-0",
+        link: "text-primary! underline-offset-2 hover:underline focus-visible:underline focus-visible:ring-offset-0 focus-visible:ring-0 active:ring-offset-0 active:ring-0 active:text-primary-500! px-0",
       },
       size: {
         default: "h-12 gap-1.5",
