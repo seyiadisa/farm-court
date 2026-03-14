@@ -1,33 +1,67 @@
+import {
+  CallIcon,
+  InstagramIcon,
+  Mail01Icon,
+  NewTwitterIcon,
+} from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+
 export function TopPurpleBar() {
   return (
-    <div className="bg-primary text-white text-sm py-2 px-4">
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
-          <a href="tel:+2348000000000" className="hover:opacity-80 transition-opacity">
-            +234 800 000 0000
+    <div className="bg-primary hidden px-10 py-5 text-sm text-white md:block">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
+        <div className="flex items-center gap-12">
+          <a
+            href="tel:+2348000000000"
+            className="inline-flex items-center gap-2 transition-opacity hover:opacity-80"
+          >
+            <HugeiconsIcon icon={CallIcon} className="size-4.5" />
+            (225) 555- 0118
           </a>
-          <a href="mailto:support@farmcourt.com" className="hover:opacity-80 transition-opacity">
+          <a
+            href="mailto:support@farmcourt.com"
+            className="inline-flex items-center gap-2 transition-opacity hover:opacity-80"
+          >
+            <HugeiconsIcon icon={Mail01Icon} className="size-4.5" />
             support@farmcourt.com
           </a>
         </div>
-        <div className="flex items-center gap-3">
-          <a href="#" aria-label="Facebook" className="hover:opacity-80 transition-opacity">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-            </svg>
-          </a>
-          <a href="#" aria-label="Twitter/X" className="hover:opacity-80 transition-opacity">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M4 4l16 16M20 4 4 20" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" />
-            </svg>
-          </a>
-          <a href="#" aria-label="Instagram" className="hover:opacity-80 transition-opacity">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-              <circle cx="12" cy="12" r="4" />
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-            </svg>
-          </a>
+        <div className="flex items-center gap-4 [&_a]:transition-opacity [&_a]:hover:opacity-80 [&_svg]:size-4.5">
+          <span>Follow us:</span>
+          <div className="flex items-center gap-3">
+            <a href="#" aria-label="Instagram">
+              <HugeiconsIcon icon={InstagramIcon} />
+            </a>
+            <a href="#" aria-label="Twitter/X">
+              <HugeiconsIcon icon={NewTwitterIcon} />
+            </a>
+            <a href="#" aria-label="Facebook">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  fill="currentColor"
+                  d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4z"
+                />
+              </svg>
+            </a>
+            <a href="#" aria-label="LinkedIn">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  fill="currentColor"
+                  d="M6.94 5a2 2 0 1 1-4-.002a2 2 0 0 1 4 .002M7 8.48H3V21h4zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91z"
+                />
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
     </div>

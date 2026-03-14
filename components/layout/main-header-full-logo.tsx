@@ -1,37 +1,85 @@
-import Link from 'next/link';
+import { Search01Icon, ShoppingCart02Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import Image from "next/image";
+import Link from "next/link";
+
+import logo from "@/assets/images/logo.png";
+import UserDropdown from "@/components/auth/user-dropdown";
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 
 export function MainHeaderFullLogo() {
   return (
-    <header className="bg-white border-b border-grey-200">
-      <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-6">
-        <Link href="/" className="flex-shrink-0">
-          <span className="text-primary font-bold text-xl tracking-tight">FarmCourt</span>
-        </Link>
+    <header className="border-grey-200 border-b bg-white">
+      <div className="mx-auto flex h-20 max-w-7xl items-center gap-4 px-4 lg:px-6">
+        <div className="flex min-w-0 flex-1 items-center gap-6 lg:gap-10">
+          <Link href="/" className="shrink-0">
+            <Image
+              src={logo}
+              alt="Farm Court logo"
+              width={177}
+              height={50}
+              priority
+              className="h-auto w-34.5 lg:w-43"
+            />
+          </Link>
 
-        <nav className="flex items-center gap-6 text-sm font-medium text-main-600">
-          <Link href="/" className="hover:text-primary transition-colors">
-            Home
-          </Link>
-          <Link href="/about" className="hover:text-primary transition-colors">
-            About
-          </Link>
-        </nav>
+          <nav className="hidden md:block">
+            <ul className="text-body-2-medium text-main [&_a]:hover:text-primary flex items-center gap-5 [&_a]:transition-colors">
+              <li>
+                <Link href="/">Home</Link>
+              </li>
+              <li>
+                <Link href="/about">About</Link>
+              </li>
+            </ul>
+          </nav>
+        </div>
 
-        <div className="flex items-center gap-3 ml-auto">
-          <Link href="/account" className="text-sm text-main-600 hover:text-primary transition-colors">
-            My Account
-          </Link>
-          <Link
-            href="/cart"
-            className="relative p-2 text-main-600 hover:text-primary transition-colors"
-            aria-label="Cart"
+        <div className="relative hidden w-full max-w-md lg:block">
+          <HugeiconsIcon
+            icon={Search01Icon}
+            className="text-main-400 pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2"
+          />
+          <Input
+            type="search"
+            placeholder="What are you looking for today?"
+            aria-label="Search products"
+            className="border-grey-200 text-body-2-regular text-main placeholder:text-grey-400 h-11 rounded-xl bg-white pl-11"
+          />
+        </div>
+
+        <div className="ml-auto flex items-center gap-2">
+          <UserDropdown />
+
+          <Button
+            variant="ghost"
+            size="sm"
+            asChild
+            className="border-grey-200 text-main hover:bg-grey-100 relative border px-2.5"
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <circle cx="9" cy="21" r="1" />
-              <circle cx="20" cy="21" r="1" />
-              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
-            </svg>
-          </Link>
+            <Link href="/cart" aria-label="Cart">
+              <HugeiconsIcon icon={ShoppingCart02Icon} className="size-5" />
+              <span className="bg-primary text-caption-regular absolute -top-1 -right-1 inline-flex min-h-5 min-w-5 items-center justify-center rounded-md px-1 text-white">
+                0
+              </span>
+            </Link>
+          </Button>
+        </div>
+      </div>
+
+      <div className="border-grey-100 border-t px-4 py-3 lg:hidden">
+        <div className="relative mx-auto max-w-7xl">
+          <HugeiconsIcon
+            icon={Search01Icon}
+            className="text-main-400 pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2"
+          />
+          <Input
+            type="search"
+            placeholder="What are you looking for today?"
+            aria-label="Search products"
+            className="border-grey-200 text-body-2-regular text-main placeholder:text-grey-400 h-11 rounded-xl bg-white pl-11"
+          />
         </div>
       </div>
     </header>
