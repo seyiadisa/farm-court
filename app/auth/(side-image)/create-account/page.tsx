@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { AuthCard } from "@/components/auth/auth-card";
+import AuthCard from "@/components/auth/auth-card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -17,13 +17,21 @@ import {
   createAccountSchema,
 } from "@/schema/create-account";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useSignUp } from "@clerk/nextjs";
+import { useAuth, useSignUp } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
 import { toast } from "@/components/ui/sonner";
+import { useEffect } from "react";
 
 export default function CreateAccountPage() {
   const router = useRouter();
   const { signUp } = useSignUp();
+  const { isSignedIn } = useAuth();
+
+  useEffect(() => {
+    if (isSignedIn) {
+      router.push("/");
+    }
+  }, [isSignedIn, router]);
 
   const form = useForm<CreateAccountFormData>({
     resolver: zodResolver(createAccountSchema),
@@ -46,6 +54,10 @@ export default function CreateAccountPage() {
     await signUp.verifications.sendEmailCode();
 
     router.push("/auth/create-account/verify-email");
+  }
+
+  if (isSignedIn) {
+    return null;
   }
 
   return (

@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSignUp } from "@clerk/nextjs";
-import { AuthCard } from "@/components/auth/auth-card";
-import { EmailCodeVerification } from "@/components/auth/email-code-verification";
+import AuthCard from "@/components/auth/auth-card";
+import EmailCodeVerification from "@/components/auth/email-code-verification";
 import { toast } from "@/components/ui/sonner";
 
 export default function CreateAccountVerifyEmailPage() {
@@ -24,12 +24,12 @@ export default function CreateAccountVerifyEmailPage() {
       return;
     }
 
-    const res = await signUp.verifications.verifyEmailCode({ code: otp });
+    const { error } = await signUp.verifications.verifyEmailCode({ code: otp });
 
-    if (res.error) {
+    if (error) {
       toast.error({
         title: "An error occured",
-        description: res.error.message,
+        description: error.longMessage || error.message,
       });
       return;
     }
@@ -44,13 +44,23 @@ export default function CreateAccountVerifyEmailPage() {
     });
   }
 
+  useEffect(() => {
+    if (!signUp?.emailAddress) {
+      router.push("/auth/create-account");
+    }
+  }, [signUp?.emailAddress, router]);
+
+  if (!signUp?.emailAddress) {
+    return null;
+  }
+
   return (
     <AuthCard
       title="Verify your email address"
       description="Enter the 6-digit code sent to your email address"
     >
       <EmailCodeVerification
-        email={signUp.emailAddress || ""}
+        email={signUp.emailAddress}
         onResend={handleResend}
         onSubmit={handleSubmit}
         code={otp}
