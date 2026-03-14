@@ -17,7 +17,11 @@ const RULES: Rule[] = [
   },
 ];
 
-export function PasswordRulesChecklist({ password }: { password: string }) {
+export default function PasswordRulesChecklist({
+  password,
+}: {
+  password: string;
+}) {
   return (
     <ul className="flex flex-col gap-1">
       {RULES.map((rule) => {

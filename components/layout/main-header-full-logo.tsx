@@ -8,7 +8,7 @@ import UserDropdown from "@/components/auth/user-dropdown";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
-export function MainHeaderFullLogo() {
+export default function MainHeaderFullLogo() {
   return (
     <header className="border-grey-200 border-b bg-white">
       <div className="mx-auto flex h-20 max-w-7xl items-center gap-4 px-4 lg:px-6">

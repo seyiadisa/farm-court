@@ -13,7 +13,7 @@ interface EmailCodeVerificationProps {
   setCode: (code: string) => void;
 }
 
-export function EmailCodeVerification({
+export default function EmailCodeVerification({
   code,
   email,
   onSubmit,

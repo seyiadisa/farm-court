@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import image from "@/assets/images/auth-image.jpg";
 
-export function AuthSideImage() {
+export default function AuthSideImage() {
   return (
     <div className="h-full w-full overflow-hidden">
       <div className="relative h-full w-full">

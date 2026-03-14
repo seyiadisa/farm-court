@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "../ui/button";
 import UserDropdown from "../auth/user-dropdown";
 
-export function MainHeaderCompact() {
+export default function MainHeaderCompact() {
   return (
     <header className="bg-[#fff]">
       <div className="mx-auto px-10 py-5">

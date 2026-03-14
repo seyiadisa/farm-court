@@ -6,7 +6,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 
-export function TopPurpleBar() {
+export default function TopPurpleBar() {
   return (
     <div className="bg-primary hidden px-10 py-5 text-sm text-white md:block">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
