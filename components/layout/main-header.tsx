@@ -4,31 +4,29 @@ import {
   ShoppingCart02Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import Image from "next/image";
 import Link from "next/link";
 
-import logo from "@/assets/images/compact-logo.png";
 import { Input } from "@/components/ui/input";
 import { Button } from "../ui/button";
 import UserDropdown from "../auth/user-dropdown";
 
-export default function MainHeaderCompact() {
+export default function MainHeader({
+  children,
+  showWishlist,
+  showSpecialOffers,
+}: {
+  children: React.ReactNode;
+  showWishlist: boolean;
+  showSpecialOffers: boolean;
+}) {
   return (
     <header className="bg-[#fff]">
-      <div className="mx-auto px-10 py-5">
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-2">
-          <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-8 lg:flex-none lg:gap-10">
-            <Link href="/" className="shrink-0">
-              <Image
-                src={logo}
-                alt="Farm Court logo"
-                width={44}
-                height={48}
-                priority
-              />
-            </Link>
+      <div className="mx-auto px-4 py-5 lg:px-10">
+        <div className="flex flex-row justify-between gap-5 lg:items-center lg:gap-2">
+          <div className="flex flex-row items-center gap-8 lg:flex-none lg:gap-10">
+            {children}
 
-            <nav className="text-body-2-medium text-black">
+            <nav className="text-body-2-medium hidden text-black md:block">
               <ul className="*:not-last:after:bg-primary-100 flex items-center gap-6 *:flex *:items-center *:gap-6 *:not-last:after:inline-block *:not-last:after:h-4 *:not-last:after:w-px *:not-last:after:content-['']">
                 <li>
                   <Link
@@ -46,19 +44,21 @@ export default function MainHeaderCompact() {
                     About
                   </Link>
                 </li>
-                <li>
-                  <Link
-                    href="/special-offers"
-                    className="hover:text-primary transition-colors"
-                  >
-                    Special Offers
-                  </Link>
-                </li>
+                {showSpecialOffers && (
+                  <li>
+                    <Link
+                      href="/special-offers"
+                      className="hover:text-primary transition-colors"
+                    >
+                      Special Offers
+                    </Link>
+                  </li>
+                )}
               </ul>
             </nav>
           </div>
 
-          <div>
+          <div className="hidden lg:block">
             <div className="relative">
               <HugeiconsIcon
                 icon={Search01Icon}
@@ -85,11 +85,18 @@ export default function MainHeaderCompact() {
               </Link>
             </Button>
 
-            <Button variant="ghost" size={"sm"} asChild className="*:text-main">
-              <Link href="/wishlist" aria-label="Wishlist">
-                <HugeiconsIcon icon={FavouriteIcon} className="size-6" />
-              </Link>
-            </Button>
+            {showWishlist && (
+              <Button
+                variant="ghost"
+                size={"sm"}
+                asChild
+                className="*:text-main"
+              >
+                <Link href="/wishlist" aria-label="Wishlist">
+                  <HugeiconsIcon icon={FavouriteIcon} className="size-6" />
+                </Link>
+              </Button>
+            )}
           </div>
         </div>
       </div>
