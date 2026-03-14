@@ -1,4 +1,4 @@
-import { MainHeaderCompact } from '@/components/layout/main-header-compact';
+import MainHeaderCompact from "@/components/layout/main-header-compact";
 
 export default function CompactNavLayout({
   children,

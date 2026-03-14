@@ -1,4 +1,4 @@
-import { MainHeaderFullLogo } from '@/components/layout/main-header-full-logo';
+import MainHeaderFullLogo from "@/components/layout/main-header-full-logo";
 
 export default function FullNavLayout({
   children,

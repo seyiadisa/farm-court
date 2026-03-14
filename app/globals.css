@@ -125,6 +125,6 @@ body {
   }
 
   body {
-    @apply bg-background text-main overflow-x-hidden;
+    @apply bg-white text-main overflow-x-hidden;
   }
 }

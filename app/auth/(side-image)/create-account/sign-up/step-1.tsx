@@ -1,6 +1,6 @@
 "use client";
 
-import { PasswordRulesChecklist } from "@/components/auth/password-rules-checklist";
+import PasswordRulesChecklist from "@/components/auth/password-rules-checklist";
 import { Button } from "@/components/ui/button";
 import {
   Field,

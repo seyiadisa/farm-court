@@ -1,7 +1,6 @@
-import {
-  Breadcrumbs,
+import Breadcrumbs, {
   type BreadcrumbItem,
-} from '@/components/layout/breadcrumbs';
+} from "@/components/layout/breadcrumbs";
 
 export interface WithBreadcrumbsLayoutProps {
   children: React.ReactNode;

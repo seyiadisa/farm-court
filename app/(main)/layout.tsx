@@ -1,4 +1,4 @@
-import { TopPurpleBar } from '@/components/layout/top-purple-bar';
+import TopPurpleBar from "@/components/layout/top-purple-bar";
 
 export default function MainLayout({
   children,
