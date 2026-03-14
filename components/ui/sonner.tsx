@@ -162,7 +162,7 @@ function Toast({
       <div className="mt-1">{icon}</div>
       <div
         className={cn(
-          "*:text-body-3-regular flex gap-1.5",
+          "*:text-body-3-regular flex flex-1 gap-1.5",
           multiline ? "flex-col" : "flex-row items-center"
         )}
       >

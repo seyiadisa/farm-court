@@ -27,6 +27,7 @@ const buttonVariants = cva(
         md: "h-10 gap-1.5",
         lg: "h-16 gap-1.5",
         xl: "h-20 gap-1.5",
+        "icon-sm": "size-8 rounded-[min(var(--radius-md),12px)] p-0",
       },
     },
     defaultVariants: {
