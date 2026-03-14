@@ -1,50 +1,76 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { useSignIn } from '@clerk/nextjs';
-import { AuthCard } from '@/components/auth/auth-card';
-import { PasswordRulesChecklist, allRulesPassed } from '@/components/auth/password-rules-checklist';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Field, FieldLabel, FieldError } from '@/components/ui/field';
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useSignIn } from "@clerk/nextjs";
+import AuthCard from "@/components/auth/auth-card";
+import PasswordRulesChecklist from "@/components/auth/password-rules-checklist";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Field,
+  FieldLabel,
+  FieldError,
+  FieldGroup,
+} from "@/components/ui/field";
+import { Controller, useForm } from "react-hook-form";
+import {
+  CreatePasswordInput,
+  createPasswordSchema,
+} from "@/schema/reset-password";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { toast } from "@/components/ui/sonner";
 
 export default function CreatePasswordPage() {
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  const { signIn } = useSignIn();
   const router = useRouter();
-  const { signIn, setActive, isLoaded } = useSignIn();
 
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [error, setError] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const form = useForm<CreatePasswordInput>({
+    resolver: zodResolver(createPasswordSchema),
+    defaultValues: {
+      password: "",
+      confirmPassword: "",
+    },
+  });
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!isLoaded) return;
-    setError('');
+  const shouldRedirect =
+    !signIn.identifier || signIn.status === "needs_first_factor";
 
-    if (!allRulesPassed(password)) {
-      setError('Password does not meet all requirements.');
+  useEffect(() => {
+    if (shouldRedirect) {
+      router.push("/auth/forgot-password/verify-email");
+    }
+  }, [shouldRedirect, router]);
+
+  async function onSubmit(data: CreatePasswordInput) {
+    const { error } = await signIn.resetPasswordEmailCode.submitPassword({
+      password: data.password,
+    });
+
+    if (error) {
+      toast.error({
+        title: "An error occurred",
+        description: error.longMessage || error.message,
+      });
       return;
     }
-    if (password !== confirmPassword) {
-      setError('Passwords do not match.');
-      return;
-    }
 
-    setIsSubmitting(true);
-    try {
-      const result = await signIn.resetPassword({ password });
-      if (result.status === 'complete') {
-        await setActive({ session: result.createdSessionId });
-        router.push('/auth/forgot-password/success');
-      }
-    } catch (err: unknown) {
-      const clerkError = err as { errors?: { message: string }[] };
-      setError(clerkError.errors?.[0]?.message ?? 'Something went wrong. Please try again.');
-    } finally {
-      setIsSubmitting(false);
+    toast.success({
+      title: "Success",
+      description: "Your password has been changed successfully",
+    });
+
+    if (signIn.status === "complete") {
+      await signIn.finalize();
+      router.push("/forgot-password/success");
     }
+  }
+
+  if (shouldRedirect) {
+    return null;
   }
 
   return (
@@ -52,37 +78,67 @@ export default function CreatePasswordPage() {
       title="Create new password"
       description="Choose a strong password for your account"
     >
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <Field>
-          <FieldLabel htmlFor="password">New password</FieldLabel>
-          <Input
-            id="password"
-            type="password"
-            autoComplete="new-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
+      <form
+        onSubmit={form.handleSubmit(onSubmit)}
+        className="flex flex-col gap-4"
+      >
+        <FieldGroup>
+          <Controller
+            name="password"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="password">New password</FieldLabel>
+                <Input
+                  {...field}
+                  id="password"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete="new-password"
+                  aria-invalid={fieldState.invalid}
+                  placeholder="Enter new password"
+                  showPassword={showPassword}
+                  setShowPassword={() => setShowPassword(!showPassword)}
+                  required
+                />
+                {fieldState.error && <FieldError errors={[fieldState.error]} />}
+                <PasswordRulesChecklist password={field.value} />
+              </Field>
+            )}
           />
-        </Field>
 
-        <Field>
-          <FieldLabel htmlFor="confirmPassword">Confirm password</FieldLabel>
-          <Input
-            id="confirmPassword"
-            type="password"
-            autoComplete="new-password"
-            value={confirmPassword}
-            onChange={(e) => setConfirmPassword(e.target.value)}
-            required
+          <Controller
+            name="confirmPassword"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor="confirmPassword">
+                  Confirm password
+                </FieldLabel>
+                <Input
+                  {...field}
+                  id="confirmPassword"
+                  type={showConfirmPassword ? "text" : "password"}
+                  autoComplete="new-password"
+                  placeholder="Confirm your password"
+                  aria-invalid={fieldState.invalid}
+                  showPassword={showConfirmPassword}
+                  setShowPassword={() =>
+                    setShowConfirmPassword(!showConfirmPassword)
+                  }
+                  required
+                />
+                {fieldState.error && <FieldError errors={[fieldState.error]} />}
+              </Field>
+            )}
           />
-        </Field>
+        </FieldGroup>
 
-        <PasswordRulesChecklist password={password} />
-
-        {error && <FieldError>{error}</FieldError>}
-
-        <Button type="submit" className="w-full mt-2" disabled={isSubmitting}>
-          {isSubmitting ? 'Saving…' : 'Save new password'}
+        <Button
+          type="submit"
+          className="mt-2 w-full"
+          disabled={form.formState.isSubmitting || !form.formState.isValid}
+        >
+          {form.formState.isSubmitting ? "Saving…" : "Change password"}
         </Button>
       </form>
     </AuthCard>

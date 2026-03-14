@@ -1,62 +1,75 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { useSignIn } from '@clerk/nextjs';
-import { AuthCard } from '@/components/auth/auth-card';
-import { EmailCodeVerification } from '@/components/auth/email-code-verification';
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useSignIn } from "@clerk/nextjs";
+import AuthCard from "@/components/auth/auth-card";
+import EmailCodeVerification from "@/components/auth/email-code-verification";
+import { toast } from "@/components/ui/sonner";
 
 export default function ForgotPasswordVerifyEmailPage() {
   const router = useRouter();
-  const { signIn, isLoaded } = useSignIn();
-  const [email, setEmail] = useState('');
-  const [error, setError] = useState('');
+  const { signIn } = useSignIn();
+
+  const [otp, setOtp] = useState("");
+
+  const redirectToForgotPassword =
+    !signIn.identifier || signIn.status !== "needs_first_factor";
 
   useEffect(() => {
-    setEmail(sessionStorage.getItem('reset_email') ?? '');
-  }, []);
-
-  async function handleSubmit(code: string) {
-    if (!isLoaded) return;
-    setError('');
-    try {
-      const result = await signIn.attemptFirstFactor({
-        strategy: 'reset_password_email_code',
-        code,
-      });
-      if (result.status === 'needs_new_password') {
-        router.push('/auth/forgot-password/create-password');
-      }
-    } catch (err: unknown) {
-      const clerkError = err as { errors?: { message: string }[] };
-      setError(clerkError.errors?.[0]?.message ?? 'Invalid code. Please try again.');
+    if (redirectToForgotPassword) {
+      router.push("/auth/forgot-password");
     }
+  }, [redirectToForgotPassword, router]);
+
+  async function handleSubmit(e: React.SyntheticEvent) {
+    e.preventDefault();
+
+    if (otp.length !== 6) {
+      toast.error({
+        title: "Invalid OTP",
+        description: "Please enter the 6-digit code sent to your email",
+      });
+      return;
+    }
+
+    const { error } = await signIn.resetPasswordEmailCode.verifyCode({
+      code: otp,
+    });
+
+    if (error) {
+      toast.error({
+        title: "An error occured",
+        description: error.longMessage || error.message,
+      });
+      return;
+    }
+
+    router.push("/auth/forgot-password/create-password");
   }
 
   async function handleResend() {
-    if (!isLoaded) return;
-    setError('');
-    try {
-      await signIn.create({
-        strategy: 'reset_password_email_code',
-        identifier: email,
-      });
-    } catch (err: unknown) {
-      const clerkError = err as { errors?: { message: string }[] };
-      setError(clerkError.errors?.[0]?.message ?? 'Failed to resend code.');
-    }
+    toast.success({
+      title: "Code Resent",
+      description: "Verification code resent to your email",
+    });
+  }
+
+  if (redirectToForgotPassword) {
+    return null;
   }
 
   return (
     <AuthCard
-      title="Check your email"
-      description="Enter the 6-digit code we sent to your email"
+      title="Forgot password"
+      description="Enter the 6 digit code sent to your email address."
     >
       <EmailCodeVerification
-        email={email}
+        email={signIn.identifier as string}
         onSubmit={handleSubmit}
         onResend={handleResend}
-        error={error}
+        code={otp}
+        setCode={setOtp}
       />
     </AuthCard>
   );
